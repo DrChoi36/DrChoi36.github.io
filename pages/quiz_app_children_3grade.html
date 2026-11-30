@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>유년반 교과 퀴즈 (9과: 미래로 돌아가다)</title>
+  <title>유년반 교과 퀴즈 (10과: 목소리를 잃은 제사장)</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Comic+Neue&display=swap');
     
     body { 
       margin: 0; padding: 0; 
       font-family: 'Comic Sans MS', 'Comic Neue', sans-serif; 
-      background: #eff6ff; /* 9과 테마: 하나님의 신실한 약속과 하늘의 소망을 상징하는 맑은 블루 */
+      background: #fff1f2; /* 10과 테마: 성전의 향기와 찬양을 상징하는 따뜻한 로즈 핑크 */
       display: flex; justify-content: center; align-items: center; 
       min-height: 100vh; font-size: 24px; 
     }
@@ -19,118 +19,105 @@
 
     .question-box, .input-box { 
       padding: 30px; border-radius: 15px; color: #fff; 
-      background-color: #2563eb; /* 신뢰와 약속을 상징하는 따뜻한 블루 */
+      background-color: #e11d48; /* 따뜻하고 활기찬 크림슨 로즈 */
       box-shadow: 0 4px 15px rgba(0,0,0,0.1);
       line-height: 1.5;
-      transition: background-color 0.3s ease;
     }
 
     button { 
       margin: 10px; padding: 15px 30px; font-size: 22px; 
       border: none; border-radius: 12px; cursor: pointer; 
       background-color: #fff; color: #333; font-weight: bold;
-      box-shadow: 0 3px 0 #cbd5e1;
-      transition: all 0.15s ease;
+      box-shadow: 0 3px 0 #ddd;
     }
     button:active { transform: translateY(3px); box-shadow: none; }
-    button:hover { background-color: #dbeafe; }
+    button:hover { background-color: #ffe4e6; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
     input[type="text"] { 
       padding: 12px; font-size: 24px; border-radius: 10px; 
-      border: 2px solid #2563eb; width: 70%; text-align: center; margin-bottom: 20px; 
-      outline: none;
-    }
-    input[type="text"]:focus {
-      border-color: #1d4ed8;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+      border: 2px solid #e11d48; width: 70%; text-align: center; margin-bottom: 20px; 
     }
 
     #result { 
       font-size: 28px; margin-top: 30px; color: #333; 
       background: #fff; padding: 30px; border-radius: 20px; 
-      border: 5px solid #2563eb;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.15);
+      border: 5px solid #e11d48;
     }
     #feedback { min-height: 40px; margin-top: 20px; font-size: 28px; font-weight: bold; }
 
     #footer {
       position: fixed; bottom: 10px; left: 0; width: 100%;
-      text-align: center; font-size: 14px; color: #64748b; pointer-events: none;
+      text-align: center; font-size: 14px; color: #94a3b8; pointer-events: none;
     }
   </style>
 </head>
 <body>
 
   <div id="quiz-container">
-    <!-- 이름 입력 영역 -->
     <div id="name-input-area" class="input-box">
-      <h2>유년반 성경퀴즈 9과</h2>
-      <p style="font-size: 20px;">미래로 돌아가다 (하나님은 약속을 지키세요)</p>
+      <h2>유년반 성경퀴즈 10과</h2>
+      <p style="font-size: 20px;">목소리를 잃은 제사장 (사가랴와 요한)</p>
       <p>이름을 입력하고 시작하세요!</p>
       <input type="text" id="name-input" placeholder="예: 최재희" />
       <br>
       <button id="start-btn">퀴즈 시작 ▶</button>
     </div>
 
-    <!-- 퀴즈 진행 영역 -->
     <div id="quiz-area" style="display:none;">
-      <div id="question-number" style="font-size: 20px; color: #475569; margin-bottom: 10px; font-weight: bold;"></div>
+      <div id="question-number" style="font-size: 20px; color: #555; margin-bottom: 10px;"></div>
       <div id="question-text" class="question-box"></div>
       <div id="answer-area" style="margin-top: 20px;"></div>
       <div id="feedback"></div>
     </div>
 
-    <!-- 결과 출력 영역 -->
     <div id="result" style="display:none;"></div>
   </div>
 
-  <div id="footer">Distributed by Dr. Choi | 유년반 교과 9과</div>
+  <div id="footer">Distributed by Dr. Choi | 유년반 교과 10과</div>
 
   <script>
     'use strict';
 
-    // 9과: 미래로 돌아가다 (하나님은 약속을 지키세요) 퀴즈 데이터
     const questions = [
       { 
         type: 'ox',   
-        question: '우혁이는 여동생 보라에게 내일 방과 후에 자전거 타는 법을 가르쳐주겠다고 약속했지만, 친구와 놀기 위해 그 약속을 지키지 않았어요.', 
+        question: '제사장 사가랴는 성전에서 천사 가브리엘이 전한 기쁜 소식을 바로 믿지 못해서 아기가 태어날 때까지 말을 못하게 되었어요.', 
         answer: 'O',
-        comment: '사람은 때때로 약속을 잊거나 어기기도 하지만, 하나님께서는 한 번 하신 약속을 절대 깨뜨리지 않고 모두 지키신답니다!' 
+        comment: '맞아요! 사가랴와 엘리사벳은 나이가 너무 많아서 천사의 말을 선뜻 믿지 못했고, 그래서 잠시 목소리를 잃게 되었어요.' 
       }, 
       { 
         type: 'fill', 
-        question: '기억절: "너희의 하나님 여호와께서 너희에게 대하여 말씀하신 모든 선한 말씀이 하나도 틀리지 아니하고 다 너희에게 (   )" (여호수아 23:14)', 
-        answer: '응하여',
-        comment: '하나님께서 성경에 말씀하신 모든 선한 약속은 하나도 빠짐없이 모두 그대로 이루어졌어요!' 
+        question: '기억절: "찬송하리로다 주...하나님이여 그 백성을 돌보사 (     )하시며" (누가복음 1:68)', 
+        answer: '속량',
+        comment: '하나님께서 그 백성을 사랑으로 돌보시고 죄에서 구원해 주신다는 감사와 찬양의 고백이에요!' 
       },
       { 
         type: 'mcq',  
-        question: '선지자 미가의 예언대로, 이스라엘을 다스릴 왕이신 예수님께서 태어나신 곳은 어디인가요?', 
-        options: ['A. 예루살렘', 'B. 베들레헴', 'C. 나사렛', 'D. 갈릴리'], 
-        answer: 'B. 베들레헴',
-        comment: '선지자 미가가 예언한 지 700년 후에 아기 예수님께서 약속대로 정확히 베들레헴에서 태어나셨어요!' 
+        question: '성전에서 기도하던 사가랴에게 나타나 아들이 태어날 것이라는 기쁜 소식을 전해준 천사의 이름은 무엇인가요?', 
+        options: ['A. 미가엘', 'B. 가브리엘', 'C. 라파엘', 'D. 우리엘'], 
+        answer: 'B. 가브리엘',
+        comment: '하나님 앞에서 기쁜 소식을 전하는 천사 가브리엘이 분향단 곁에 나타나 사가랴에게 기도가 응답되었음을 알려주었어요.' 
       },
       { 
         type: 'mcq',  
-        question: '천사들이 전해준 아기 예수님의 이름으로, "하나님께서 우리와 함께 계시다"라는 뜻을 가진 이름은 무엇인가요?', 
-        options: ['A. 임마누엘', 'B. 여호수아', 'C. 미가', 'D. 엘리야'], 
-        answer: 'A. 임마누엘',
-        comment: '임마누엘은 "하나님께서 우리와 함께 계시다"라는 뜻으로, 우리를 죄에서 구원하시기 위해 오신 예수님의 이름이에요!' 
+        question: '아기가 태어났을 때 이웃들은 아버지를 따라 사가랴라고 부르려 했지만, 사가랴가 서판에 적은 아기의 진짜 이름은 무엇이었나요?', 
+        options: ['A. 요한', 'B. 베드로', 'C. 사무엘', 'D. 다윗'], 
+        answer: 'A. 요한',
+        comment: '사가랴가 서판에 "그의 이름은 요한이라"고 적자마자 입이 열리고 혀가 풀려 하나님을 크게 찬양했답니다!' 
       },
       { 
         type: 'short',
-        question: '예수님께서는 하늘로 올라가신 후 우리를 데리러 다시 오겠다고 약속하셨어요. 하나님께서는 우리에게 하신 (  )을/를 반드시 지키시는 분이에요! (2글자)', 
-        answer: '약속', 
-        comment: '성경의 모든 예언을 이루신 하나님께서는 예수님께서 다시 오신다는 마지막 약속도 반드시 지키실 거예요!' 
+        question: '성장한 요한은 무엇이라고 불렸으며, 나중에 예수님께 무엇을 베풀었을까요? (2글자)', 
+        answer: '침례', 
+        comment: '성장한 요한은 "침례자"라고 불렸고, 예수님의 길을 예비하며 예수님께 직접 침례를 베풀었어요!' 
       }
     ];
 
     let current = 0;
     let score = 0;
     let participantName = '';
-    // 문제 번호에 따라 은은하게 변하는 블루/인디고 계열 테마 색상
-    const themes = ['#2563eb', '#1d4ed8', '#3b82f6', '#4f46e5', '#0284c7'];
+    const themes = ['#e11d48', '#be123c', '#db2777', '#9f1239', '#d97706'];
 
     const nameInputArea = document.getElementById('name-input-area');
     const nameInput = document.getElementById('name-input');
@@ -145,7 +132,6 @@
     startBtn.addEventListener('click', startGame);
     nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') startGame(); });
 
-    // 퀴즈 시작 함수
     function startGame() {
       const nameVal = nameInput.value.trim();
       if (!nameVal) { alert("이름을 꼭 알려주세요!"); return; }
@@ -155,7 +141,6 @@
       showQuestion();
     }
 
-    // 현재 문제 화면 렌더링 함수
     function showQuestion() {
       feedbackEl.textContent = '';
       const q = questions[current];
@@ -165,8 +150,7 @@
       answerAreaEl.innerHTML = '';
 
       if (q.type === 'ox') {
-        createBtn('O'); 
-        createBtn('X');
+        createBtn('O'); createBtn('X');
       } else if (q.type === 'mcq') {
         q.options.forEach(opt => createBtn(opt));
       } else {
@@ -174,18 +158,15 @@
         input.type = 'text';
         input.placeholder = '정답을 적어보세요';
         answerAreaEl.appendChild(input);
-
         const submitBtn = document.createElement('button');
         submitBtn.textContent = '정답 확인';
         submitBtn.onclick = () => checkAnswer(input.value);
         answerAreaEl.appendChild(submitBtn);
-
         input.focus();
-        input.onkeydown = (e) => { if (e.key === 'Enter') checkAnswer(input.value); };
+        input.onkeydown = (e) => { if(e.key === 'Enter') checkAnswer(input.value); };
       }
     }
 
-    // 선택지 버튼 생성 헬퍼 함수
     function createBtn(text) {
       const btn = document.createElement('button');
       btn.textContent = text;
@@ -193,9 +174,8 @@
       answerAreaEl.appendChild(btn);
     }
 
-    // 정답 확인 및 피드백 출력 함수
     function checkAnswer(userAns) {
-      if (answerAreaEl.querySelector('.next-btn') || feedbackEl.querySelector('.next-btn')) return;
+      if(answerAreaEl.querySelector('.next-btn')) return;
       const q = questions[current];
       let isCorrect = false;
 
@@ -208,24 +188,23 @@
       }
 
       if (isCorrect) {
-        feedbackEl.innerHTML = "<span style='color:#1d4ed8;'>우와! 정말 잘했어요! ⭕</span>";
+        feedbackEl.innerHTML = "<span style='color:#be123c;'>우와! 정말 잘했어요! ⭕</span>";
         score++;
       } else {
-        feedbackEl.innerHTML = `<span style='color:#b91c1c;'>조금 아쉬워요! 정답은 [${q.answer}] 입니다. ❌</span>`;
+        feedbackEl.innerHTML = `<span style='color:#991b1b;'>조금 아쉬워요! 정답은 [${q.answer}] 입니다. ❌</span>`;
       }
       
       const commentDiv = document.createElement('div');
       commentDiv.style.fontSize = '18px';
       commentDiv.style.color = '#334155';
-      commentDiv.style.marginTop = '12px';
-      commentDiv.style.lineHeight = '1.5';
+      commentDiv.style.marginTop = '10px';
       commentDiv.textContent = q.comment;
       feedbackEl.appendChild(commentDiv);
 
       const nextBtn = document.createElement('button');
       nextBtn.className = 'next-btn';
       nextBtn.textContent = (current === questions.length - 1) ? '결과 보기' : '다음 문제 ▶';
-      nextBtn.style.backgroundColor = '#1e40af';
+      nextBtn.style.backgroundColor = '#9f1239';
       nextBtn.style.color = '#fff';
       nextBtn.style.marginTop = '20px';
       nextBtn.onclick = () => {
@@ -236,24 +215,20 @@
       feedbackEl.appendChild(nextBtn);
     }
 
-    // 최종 결과 화면 출력 함수
     function showResult() {
       quizArea.style.display = 'none';
       resultEl.style.display = 'block';
-      let message = score === questions.length 
-        ? "대단해요! 하나님의 약속을 굳게 믿는 최고의 성경 박사님이군요!" 
-        : "정말 수고했어요! 약속을 꼭 지키시는 하나님과 함께 다음 과도 즐겁게 공부해요!";
+      let message = score === questions.length ? "대단해요! 하나님을 기쁘게 찬양하는 최고의 어린이예요!" : "정말 수고했어요! 다음 과도 즐겁게 공부해요!";
       resultEl.innerHTML = `
         <h2>축하해요, ${participantName} 어린이!</h2>
-        <div style="font-size: 64px; margin: 20px 0;">🌈</div>
-        <p>우리 어린이의 9과 점수는</p>
-        <p><span style="color:#2563eb; font-size:45px; font-weight:bold;">${score} / ${questions.length}</span></p>
-        <p style="font-weight:bold; font-size:22px; line-height:1.4;">${message}</p>
+        <div style="font-size: 60px; margin: 20px 0;">👶🎶</div>
+        <p>우리 어린이의 10과 점수는</p>
+        <p><span style="color:#e11d48; font-size:45px;">${score} / ${questions.length}</span></p>
+        <p style="font-weight:bold;">${message}</p>
         <button onclick="location.reload()">한 번 더 풀기</button>
       `;
     }
 
-    // 문자열 정규화 함수 (공백 및 특수문자 제거)
     function normalize(str) {
       if (!str) return '';
       return str.replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase();

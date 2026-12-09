@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>삼육중앙교회 소년반 교과 퀴즈 (10과: 하나님의 선택)</title>
+  <title>삼육중앙교회 소년반 교과 퀴즈 (11과: 계획 변경)</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
     
     body { 
       margin: 0; padding: 0; 
       font-family: 'Noto Sans KR', sans-serif; 
-      background: #ecfdf5; /* 10과 테마: 은혜와 기쁨을 상징하는 포근한 민트 에메랄드 배경 */
+      background: #fffbeb; /* 11과 테마: 따뜻한 신뢰와 평안을 상징하는 크림 앰버 배경 */
       display: flex; justify-content: center; align-items: center; 
       min-height: 100vh; font-size: 22px; 
       word-break: keep-all;
@@ -20,15 +20,15 @@
 
     .question-box, .input-box { 
       padding: 30px 25px; border-radius: 18px; color: #fff; 
-      background-color: #047857; /* 10과 메인 컬러: 에메랄드 그린 */
-      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.2);
+      background-color: #b45309; /* 11과 메인 컬러: 따뜻한 우드 앰버 */
+      box-shadow: 0 6px 18px rgba(180, 83, 9, 0.22);
       line-height: 1.55;
     }
 
     .badge {
       display: inline-block;
-      background-color: #fbbf24;
-      color: #064e3b;
+      background-color: #fef08a;
+      color: #78350f;
       font-size: 15px;
       font-weight: bold;
       padding: 4px 12px;
@@ -44,7 +44,7 @@
       transition: all 0.15s ease;
     }
     button:active { transform: translateY(3px); box-shadow: none; }
-    button:hover:not(:disabled) { background-color: #d1fae5; }
+    button:hover:not(:disabled) { background-color: #fef3c7; }
     button:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
     .mcq-btn {
@@ -57,7 +57,7 @@
 
     input[type="text"] { 
       padding: 12px; font-size: 22px; border-radius: 10px; 
-      border: 2px solid #059669; width: 70%; text-align: center; margin-bottom: 15px; 
+      border: 2px solid #d97706; width: 70%; text-align: center; margin-bottom: 15px; 
       outline: none;
     }
     input[type="text"]:disabled {
@@ -68,7 +68,7 @@
     #result { 
       font-size: 24px; margin-top: 20px; color: #1e293b; 
       background: #fff; padding: 30px 20px; border-radius: 20px; 
-      border: 4px solid #047857;
+      border: 4px solid #b45309;
       box-shadow: 0 6px 20px rgba(0,0,0,0.08);
     }
     #feedback { min-height: 40px; margin-top: 20px; font-size: 24px; font-weight: bold; }
@@ -85,17 +85,17 @@
     <!-- 시작 화면 -->
     <div id="name-input-area" class="input-box">
       <div class="badge">삼육중앙교회 소년반</div>
-      <h2 style="margin: 5px 0 10px;">제10과 성경 퀴즈</h2>
-      <p style="font-size: 19px; color: #d1fae5; margin-top: 0;">하나님의 선택 (누가복음 1장)</p>
+      <h2 style="margin: 5px 0 10px;">제11과 성경 퀴즈</h2>
+      <p style="font-size: 19px; color: #fde68a; margin-top: 0;">계획 변경 (마태복음 1:18~25)</p>
       <p style="font-size: 20px;">이름을 입력하고 시작하세요!</p>
       <input type="text" id="name-input" placeholder="예: 김진서" />
       <br>
-      <button id="start-btn" style="background-color: #fbbf24; color: #064e3b; box-shadow: 0 3px 0 #d97706;">퀴즈 시작 ▶</button>
+      <button id="start-btn" style="background-color: #fef08a; color: #78350f; box-shadow: 0 3px 0 #ca8a04;">퀴즈 시작 ▶</button>
     </div>
 
     <!-- 퀴즈 진행 화면 -->
     <div id="quiz-area" style="display:none;">
-      <div id="question-number" style="font-size: 18px; font-weight: bold; color: #065f46; margin-bottom: 10px;"></div>
+      <div id="question-number" style="font-size: 18px; font-weight: bold; color: #92400e; margin-bottom: 10px;"></div>
       <div id="question-text" class="question-box"></div>
       <div id="answer-area" style="margin-top: 20px;"></div>
       <div id="feedback"></div>
@@ -105,55 +105,55 @@
     <div id="result" style="display:none;"></div>
   </div>
 
-  <div id="footer">삼육중앙교회 소년반 | 10과 하나님의 선택</div>
+  <div id="footer">삼육중앙교회 소년반 | 11과 계획 변경</div>
 
   <script>
     'use strict';
 
-    // 10과(하나님의 선택, 누가복음 1:26~56) 핵심 내용 기반 퀴즈 데이터
+    // 11과(계획 변경, 마태복음 1:18~25) 핵심 내용 기반 퀴즈 데이터
     const questions = [
       { 
         type: 'fill', 
-        question: '기억절 빈칸 채우기:\n"그러나 너희는 택하신 족속이요 왕 같은 제사장들이요 거룩한 나라요 그의 (   )가 된 백성이니" (베드로전서 2:9)', 
-        answer: '소유',
-        comment: '맞아요! 하나님께서는 우리 한 사람 한 사람을 소중한 하나님의 소유된 백성으로 택해 주셨어요!' 
-      },
-      { 
-        type: 'mcq',  
-        question: '천사가 마리아에게 나타나 전해 준 놀라운 기쁜 소식은 무엇이었나요?', 
-        options: [
-          'A. 큰 부자가 되어 왕궁에 살게 될 것이다', 
-          'B. 아들을 낳으리니 그 이름을 예수라 하라', 
-          'C. 먼 나라로 선교 여행을 떠나게 될 것이다', 
-          'D. 로마 황제를 만나게 될 것이다'
-        ], 
-        answer: 'B. 아들을 낳으리니 그 이름을 예수라 하라',
-        comment: '하나님께서는 수많은 사람 중 겸손한 마리아를 예수님의 어머니가 되도록 선택해 주셨답니다!' 
+        question: '기억절 빈칸 채우기:\n"아침에 나로 하여금 주의 인자한 말씀을 듣게 하소서 내가 주를 (   )함이니이다" (시편 143:8)', 
+        answer: '의뢰',
+        comment: '맞아요! 내 계획과 다를 때에도 우리 삶을 인도하시는 주님을 의뢰(신뢰)하는 것이 중요해요!' 
       },
       { 
         type: 'ox',   
-        question: '마리아는 천사의 놀라운 말씀을 듣고 처음엔 깜짝 놀랐지만, 곧 "주의 종이오니 말씀대로 이루어지이다"라며 믿음으로 순종했어요.', 
-        answer: 'O',
-        comment: '정확해요! 마리아는 하나님의 말씀에 능하지 못하심이 없음을 믿고 기꺼이 순종했어요.' 
+        question: '요셉은 마리아로부터 천사가 나타나 아기를 갖게 될 것이라고 말했다는 이야기를 듣자마자 단번에 믿고 기뻐했어요.', 
+        answer: 'X',
+        comment: '처음에 요셉은 너무 충격을 받아 믿지 못했고, 미래의 모든 계획이 무너졌다고 생각해 깊은 한숨을 쉬었답니다.' 
       }, 
       { 
         type: 'mcq',  
-        question: '천사가 마리아에게 "하나님의 모든 말씀은 능하지 못하심이 없느니라"고 말하며 알려준 친족은 누구인가요?', 
-        options: ['A. 사촌 엘리사벳', 'B. 여선지자 안나', 'C. 마르다와 마리아', 'D. 베드로의 장모'], 
-        answer: 'A. 사촌 엘리사벳',
-        comment: '나이가 많아 아기를 낳을 수 없었던 사촌 엘리사벳도 하나님의 능력으로 이미 임신 6개월이 되어 있었어요!' 
+        question: '마리아가 임신했다는 사실을 처음 알게 되었을 때, 배려심이 깊었던 요셉은 어떤 결정을 내렸나요?', 
+        options: [
+          'A. 마을 사람들에게 큰 소리로 알렸다', 
+          'B. 누구에게도 말하지 않고 조용히 마리아를 떠나기로 했다', 
+          'C. 먼 나라로 혼자 이사를 가버렸다', 
+          'D. 즉시 결혼식을 올렸다'
+        ], 
+        answer: 'B. 누구에게도 말하지 않고 조용히 마리아를 떠나기로 했다',
+        comment: '요셉은 마리아가 큰 처벌이나 수치를 당하지 않도록 조용히 결혼을 취소하고 떠나려고 마음먹었어요.' 
       },
       { 
-        type: 'ox',   
-        question: '마리아가 사촌 엘리사벳의 집에 찾아가 인사했을 때, 엘리사벳은 마리아가 천사를 만난 이야기를 듣기 전부터 이미 축복의 인사를 건넸어요.', 
-        answer: 'O',
-        comment: '맞아요! 성령으로 충만해진 엘리사벳은 마리아의 목소리를 듣자마자 뱃속의 아기가 기뻐 뛰놀며 마리아를 축복했답니다.' 
+        type: 'mcq',  
+        question: '그날 밤 꿈에 요셉에게 나타난 천사는 태어날 아기의 이름을 무엇이라 지으라고 말씀하셨나요?', 
+        options: ['A. 요한', 'B. 다윗', 'C. 예수', 'D. 솔로몬'], 
+        answer: 'C. 예수',
+        comment: '"아들을 낳으리니 이름을 예수라 하라 이는 그가 자기 백성을 그들의 죄에서 구원할 자이심이라"고 알려주셨어요!' 
       },
       { 
         type: 'short',
-        question: '하나님의 놀라운 선택을 받은 마리아와 엘리사벳이 기쁨과 감사로 가득 차 하나님께 드린 것은 무엇일까요? (2글자: ㅎㄴㄴㄲ ㄷㄹ ㅇㅂ / ㄴㄹ)', 
-        answer: '노래', 
-        comment: '마리아는 하나님을 찬양하는 아름다운 감사의 노래(마리아의 찬가)를 부르며 하나님께 예배드렸어요!' 
+        question: '선지자의 말씀대로 처녀가 잉태하여 낳을 아들의 또 다른 이름으로, "하나님이 우리와 함께 계시다"라는 뜻을 가진 이름은 무엇일까요? (4글자)', 
+        answer: '임마누엘', 
+        comment: '정확해요! 임마누엘은 "하나님이 우리와 함께 계시다"라는 놀라운 약속의 이름이에요!' 
+      },
+      { 
+        type: 'ox',   
+        question: '잠에서 깨어난 요셉은 하나님의 계획을 믿고 순종하여 곧장 마리아를 찾아가 자신도 천사를 만났다는 것을 알려주었어요.', 
+        answer: 'O',
+        comment: '맞아요! 요셉은 자신의 계획을 내려놓고 하나님의 크신 계획을 신뢰하며 마리아를 아내로 맞이했답니다.' 
       }
     ];
 
@@ -161,7 +161,7 @@
     let score = 0;
     let participantName = '';
     let isAnswered = false; // 중복 채점 방지 플래그
-    const themes = ['#047857', '#0f766e', '#0369a1', '#15803d', '#0d9488', '#b45309'];
+    const themes = ['#b45309', '#92400e', '#0369a1', '#047857', '#78350f', '#c2410c'];
 
     const nameInputArea = document.getElementById('name-input-area');
     const nameInput = document.getElementById('name-input');
@@ -207,7 +207,7 @@
         answerAreaEl.appendChild(document.createElement('br'));
         const submitBtn = document.createElement('button');
         submitBtn.textContent = '정답 확인';
-        submitBtn.style.backgroundColor = '#047857';
+        submitBtn.style.backgroundColor = '#b45309';
         submitBtn.style.color = '#fff';
         submitBtn.onclick = () => checkAnswer(input.value);
         answerAreaEl.appendChild(submitBtn);
@@ -243,7 +243,7 @@
       }
 
       if (isCorrect) {
-        feedbackEl.innerHTML = "<span style='color:#047857;'>정답이에요! 정말 잘했어요! ⭕</span>";
+        feedbackEl.innerHTML = "<span style='color:#b45309;'>정답이에요! 정말 잘했어요! ⭕</span>";
         score++;
       } else {
         feedbackEl.innerHTML = `<span style='color:#dc2626;'>아쉬워요! 정답은 [${q.answer}] 입니다. ❌</span>`;
@@ -263,8 +263,8 @@
       const nextBtn = document.createElement('button');
       nextBtn.className = 'next-btn';
       nextBtn.textContent = (current === questions.length - 1) ? '결과 보기 🏆' : '다음 문제 ▶';
-      nextBtn.style.backgroundColor = '#fbbf24';
-      nextBtn.style.color = '#064e3b';
+      nextBtn.style.backgroundColor = '#fef08a';
+      nextBtn.style.color = '#78350f';
       nextBtn.style.marginTop = '20px';
       nextBtn.onclick = () => {
         if (current === questions.length - 1) showResult();
@@ -277,15 +277,15 @@
       quizArea.style.display = 'none';
       resultEl.style.display = 'block';
       let message = score === questions.length 
-        ? "와우! 만점이에요! 하나님께 선택받은 멋진 소년반 어린이네요!" 
-        : "정말 수고했어요! 이번 주도 우리를 택해주신 하나님께 감사하며 예배드려요!";
+        ? "와우! 만점이에요! 주님의 계획을 신뢰하는 멋진 소년반 어린이네요!" 
+        : "정말 수고했어요! 이번 주도 우리 삶을 인도하시는 하나님을 의지해요!";
       resultEl.innerHTML = `
-        <h2 style="color:#064e3b;">참 잘했어요, ${participantName} 어린이!</h2>
-        <div style="font-size: 60px; margin: 15px 0;">🌟</div>
-        <p style="margin: 5px 0;">10과 성경 퀴즈 점수는</p>
-        <p style="margin: 10px 0;"><span style="color:#047857; font-size:46px; font-weight:bold;">${score} / ${questions.length}</span></p>
+        <h2 style="color:#78350f;">참 잘했어요, ${participantName} 어린이!</h2>
+        <div style="font-size: 60px; margin: 15px 0;">🔨</div>
+        <p style="margin: 5px 0;">11과 성경 퀴즈 점수는</p>
+        <p style="margin: 10px 0;"><span style="color:#b45309; font-size:46px; font-weight:bold;">${score} / ${questions.length}</span></p>
         <p style="font-size: 19px; line-height: 1.5; color: #334155;">${message}</p>
-        <button onclick="location.reload()" style="background-color:#047857; color:#fff; margin-top:15px;">한 번 더 풀기 🔄</button>
+        <button onclick="location.reload()" style="background-color:#b45309; color:#fff; margin-top:15px;">한 번 더 풀기 🔄</button>
       `;
     }
 
@@ -295,4 +295,3 @@
     }
   </script>
 </body>
-</html>

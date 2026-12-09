@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#184f41">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="현장의 질문을 데이터로, 연구의 결과를 다시 현장으로. 소아청소년과 전문의의 의료교육과 AI 연구에 대한 소개입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="현장의 질문을 데이터로 | 의사 · 연구자">
+  <meta property="og:description" content="소아청소년과 가상증례 수련 프로그램을 개발하며, AI 교육 피드백의 정확성과 한계를 연구하고자 합니다.">
+  <title>현장의 질문을 데이터로 | 의사 · 연구자</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23184f41'/%3E%3Cpath d='M16 42V22h11M48 22v20H37M25 38l14-12' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- 눈누에서 선정한 Pretendard. 제작자 공식 배포 코드, v1.3.9 고정. -->
+  <!-- 글꼴 안내: https://noonnu.cc/font_page/694 -->
+  <!-- 원본 라이선스: https://github.com/orioncactus/pretendard/blob/main/LICENSE -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+  <style>
+    :root {
+      --paper: #fbfcfa;
+      --white: #ffffff;
+      --ink: #202f29;
+      --muted: #59685f;
+      --green: #184f41;
+      --green-mid: #2c6c57;
+      --soft: #edf3ed;
+      --line: #dce4dc;
+      --accent: #d4e5c9;
+      --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 1rem; line-height: 1.75; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+    ::selection { background: #d5e8c9; color: #143e30; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #567f31; outline-offset: 6px; border-radius: 3px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    svg { display: block; max-width: 100%; }
+    .shell { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
+    .skip-link { position: fixed; top: 12px; left: 16px; z-index: 99; padding: .7rem 1rem; background: var(--green); color: white; transform: translateY(-200%); }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(251, 252, 250, .97); border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 1rem; font-weight: 700; letter-spacing: -.035em; white-space: nowrap; }
+    .brand-mark { width: 32px; height: 32px; }
+    .nav { display: flex; align-items: center; gap: 30px; font-size: .9rem; color: var(--muted); }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 4px; transition: color .18s; }
+    .nav a:hover { color: var(--green); }
+    .hero { display: grid; grid-template-columns: 1.32fr 1fr; gap: 68px; align-items: center; padding-block: 91px 88px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--green); font-weight: 600; font-size: .9rem; letter-spacing: -.015em; }
+    .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--green); }
+    h1 { margin-top: 24px; font-size: clamp(2.85rem, 5.2vw, 4.15rem); line-height: 1.24; font-weight: 720; letter-spacing: -.065em; }
+    h1 span { display: block; }
+    h1 .accent { color: var(--green-mid); }
+    .hero-description { max-width: 505px; margin-top: 28px; color: var(--muted); font-size: 1.075rem; line-height: 1.85; letter-spacing: -.02em; }
+    .hero-link { display: inline-flex; min-height: 46px; align-items: center; margin-top: 29px; padding: 8px 22px; border: 1px solid var(--green); border-radius: 6px; color: var(--green); font-size: .925rem; font-weight: 600; transition: background .18s, color .18s; }
+    .hero-link:hover { background: var(--green); color: var(--white); }
+    .research-figure { position: relative; padding: 32px 30px 25px; border: 1px solid #d9e3d9; border-radius: 17px; background: var(--soft); }
+    .figure-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #cddccd; padding-bottom: 17px; color: #496051; font-size: .8rem; letter-spacing: .08em; }
+    .figure-heading span:last-child { letter-spacing: 0; }
+    .figure-title { margin-top: 29px; font-size: 1.55rem; line-height: 1.5; font-weight: 620; letter-spacing: -.04em; }
+    .bridge-visual { width: 100%; height: auto; margin-top: 13px; }
+    .research-figure figcaption { padding-top: 16px; border-top: 1px solid #cddccd; color: #506456; font-size: .875rem; line-height: 1.7; }
+    .section-label { font-size: .8rem; letter-spacing: .13em; font-weight: 650; color: var(--green-mid); }
+    .section-heading { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 40px; margin-top: 14px; }
+    h2 { font-size: clamp(1.65rem, 2.8vw, 2.1rem); line-height: 1.4; font-weight: 650; letter-spacing: -.045em; }
+    .section-heading > p { color: var(--muted); line-height: 1.8; max-width: 480px; }
+    .approach { border-top: 1px solid var(--line); padding-block: 60px 73px; }
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin: 39px 0 0; padding: 0; gap: 0; }
+    .step { padding: 24px 26px 0 0; position: relative; border-top: 1px solid #c3d2c4; }
+    .step:not(:first-child) { padding-left: 26px; }
+    .step::before { content: ''; position: absolute; left: 0; top: -4px; width: 7px; height: 7px; border: 1.5px solid var(--green-mid); background: var(--paper); border-radius: 50%; }
+    .step:not(:first-child)::before { left: 26px; }
+    .step:last-child::before { background: var(--green); }
+    .step h3 { display: flex; align-items: baseline; gap: 10px; font-size: 1.25rem; font-weight: 650; letter-spacing: -.04em; }
+    .step h3 span { color: #657369; font-weight: 450; font-size: .8rem; letter-spacing: .01em; }
+    .step p { margin-top: 10px; font-size: .95rem; line-height: 1.8; color: var(--muted); }
+    .work-section { padding-block: 69px 74px; background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 62px; margin-top: 35px; }
+    .project { padding-top: 7px; }
+    .status { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 4px; background: var(--soft); color: var(--green); font-size: .875rem; font-weight: 550; }
+    .project h3 { max-width: 420px; margin-top: 15px; font-size: 1.8rem; font-weight: 630; line-height: 1.45; letter-spacing: -.045em; }
+    .project > p { margin-top: 19px; color: var(--muted); max-width: 450px; }
+    .project-note { display: flex; gap: 12px; margin-top: 28px; padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .925rem; color: #4c5f53; }
+    .project-note svg { flex: 0 0 20px; margin-top: 4px; }
+    .research { border-left: 1px solid var(--line); padding-left: 38px; }
+    .research > .section-label { font-size: .82rem; letter-spacing: .04em; }
+    .research h3 { margin-top: 12px; font-size: 1.42rem; font-weight: 650; line-height: 1.5; letter-spacing: -.035em; }
+    .research > p { margin-top: 15px; color: var(--muted); }
+    .focus-list { margin: 24px 0 0; padding: 0; list-style: none; }
+    .focus-list li { display: grid; grid-template-columns: 106px 1fr; gap: 18px; padding: 12px 0; border-top: 1px solid var(--line); font-size: .92rem; }
+    .focus-list strong { font-weight: 600; color: var(--green); }
+    .focus-list span { color: var(--muted); }
+    .vision-section { padding-block: 74px; }
+    .vision { display: grid; grid-template-columns: 230px 1fr; gap: 40px; align-items: start; padding: 41px 43px 43px; background: var(--green); border-radius: 12px; color: white; }
+    .vision .section-label { color: #d4e5cf; }
+    .vision-kicker { margin-top: 15px; font-size: .98rem; color: #d9e8df; line-height: 1.8; }
+    .vision h2 { font-size: clamp(1.5rem, 2.6vw, 1.95rem); font-weight: 550; line-height: 1.6; }
+    .vision h2 span { color: #d5e9bf; }
+    .vision p:last-child { margin-top: 18px; color: #e0ebe3; max-width: 620px; line-height: 1.85; }
+    .site-footer { border-top: 1px solid var(--line); }
+    .footer-inner { padding-block: 23px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #617068; font-size: .82rem; }
+    .footer-inner p:first-child { color: #41554a; font-weight: 550; }
+    .footer-inner a { text-decoration: underline; text-underline-offset: 4px; }
+    @media (min-width: 1450px) { .hero { padding-block: 100px; } }
+    @media (max-width: 1040px) {
+      .shell { width: calc(100% - 64px); }
+      .hero { gap: 35px; grid-template-columns: 1.15fr 1fr; padding-block: 67px; }
+      h1 { font-size: 3.2rem; }
+      .research-figure { padding: 26px 22px 22px; }
+      .figure-title { font-size: 1.35rem; }
+      .work-grid { gap: 35px; }
+      .research { padding-left: 28px; }
+      .vision { grid-template-columns: 170px 1fr; gap: 28px; padding: 34px; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 6rem; }
+      .shell { width: calc(100% - 40px); }
+      .header-inner { min-height: 72px; gap: 14px; }
+      .brand { font-size: .9rem; gap: 8px; }
+      .brand-mark { width: 27px; height: 27px; }
+      .nav { gap: 15px; font-size: .875rem; }
+      .hero { grid-template-columns: 1fr; gap: 38px; padding-block: 48px 51px; }
+      h1 { font-size: clamp(2.6rem, 8.1vw, 3.8rem); }
+      .hero-description { font-size: 1rem; max-width: 550px; margin-top: 22px; }
+      .hero-link { margin-top: 23px; }
+      .research-figure { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; padding: 23px 24px 20px; }
+      .figure-heading { grid-column: 1 / -1; }
+      .figure-title { align-self: center; margin: 0; padding-block: 20px; font-size: 1.3rem; }
+      .bridge-visual { margin: 12px 0; align-self: center; }
+      .research-figure figcaption { grid-column: 1 / -1; }
+      .section-heading { grid-template-columns: 1fr; gap: 14px; }
+      .section-heading > p { max-width: 600px; }
+      .approach { padding-block: 44px 48px; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 31px 25px; margin-top: 28px; }
+      .step, .step:not(:first-child) { padding: 17px 0 0; }
+      .step:not(:first-child)::before { left: 0; }
+      .step p { margin-top: 7px; }
+      .work-section { padding-block: 46px 49px; }
+      .work-grid { grid-template-columns: 1fr; gap: 36px; margin-top: 25px; }
+      .project h3 { max-width: 600px; font-size: 1.65rem; }
+      .project > p { max-width: 600px; }
+      .project-note { margin-top: 23px; }
+      .research { border-left: 0; padding-left: 0; }
+      .vision-section { padding-block: 46px; }
+      .vision { grid-template-columns: 1fr; gap: 23px; padding: 29px 25px 31px; }
+      .vision-kicker { margin-top: 7px; }
+      .vision h2 { font-size: 1.55rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 5px; }
+    }
+    @media (max-width: 520px) {
+      .research-figure { display: block; }
+      .figure-heading span:last-child { display: none; }
+      .figure-title { margin-top: 21px; padding: 0; font-size: 1.35rem; }
+      .bridge-visual { max-width: 320px; margin: 10px auto 5px; }
+    }
+    @media (max-width: 380px) {
+      .shell { width: calc(100% - 32px); }
+      .nav { gap: 11px; }
+      .nav a { font-size: .875rem; }
+      .brand { font-size: .875rem; }
+      .brand-mark { width: 22px; height: 22px; }
+      h1 { font-size: 2.48rem; }
+      .research-figure { padding-inline: 18px; }
+      .figure-title { font-size: 1.25rem; }
+      .figure-heading { font-size: .77rem; }
+      .focus-list li { grid-template-columns: 98px 1fr; gap: 10px; }
+      .steps { gap: 25px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+    @media print {
+      @page { size: A4; margin: 13mm; }
+      body { background: white; font-size: 10pt; }
+      .shell { width: 100%; }
+      .site-header { position: static; background: white; }
+      .header-inner { min-height: 40px; }
+      .nav, .hero-link, .skip-link { display: none; }
+      .hero { grid-template-columns: 1.25fr 1fr; gap: 28px; padding-block: 25px; }
+      h1 { font-size: 29pt; margin-top: 12px; }
+      .hero-description { font-size: 10pt; margin-top: 16px; }
+      .research-figure { padding: 18px; }
+      .figure-title { font-size: 14pt; margin-top: 16px; }
+      .approach, .work-section { padding-block: 25px; }
+      .section-heading { grid-template-columns: 1fr 1fr; gap: 20px; }
+      h2 { font-size: 18pt; }
+      .steps { grid-template-columns: repeat(4,1fr); margin-top: 20px; }
+      .step, .step:not(:first-child) { padding: 14px 10px 0; }
+      .step h3 { font-size: 12pt; }
+      .step p { font-size: 9pt; }
+      .work-grid { grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 20px; }
+      .project h3 { font-size: 16pt; }
+      .research h3 { font-size: 13pt; }
+      .vision-section { padding-block: 24px; }
+      .vision { display: block; background: #eef3ed; color: #202f29; border: 1px solid #dce4dc; padding: 22px; }
+      .vision .section-label, .vision-kicker, .vision h2 span, .vision p:last-child { color: #314c3d; }
+      .vision-kicker { margin: 4px 0 14px; }
+      .vision h2 { font-size: 17pt; }
+      .footer-inner { padding-block: 12px; }
+      section, article, figure, .vision { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <!-- 이름을 표시하려면 아래 '의사 · 연구자'를 원하는 표시 이름으로 수정하세요. -->
+      <a class="brand" href="#about" aria-label="소개 첫 화면으로">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#184f41"/><path d="M9 24V12h6m12 0v12h-6m-7-3 8-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>의사 · 연구자</span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#about">소개</a>
+        <a href="#approach">연구 방향</a>
+        <a href="#work">프로젝트</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="about" class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">소아청소년과 전문의 · 의료교육 · AI</p>
+        <h1 id="hero-title"><span>현장의 질문을</span><span class="accent">데이터로,</span><span>다시 현장으로.</span></h1>
+        <p class="hero-description">소아청소년과 전문의로 근무하며 서울사이버대학교 빅데이터·정보보호학과에서 공부해 왔습니다. 임상 경험을 구현과 검증으로 연결해, 의료교육에 도움이 되는 연구로 발전시키고자 합니다.</p>
+        <a class="hero-link" href="#work">관심 연구 살펴보기</a>
+      </div>
+      <figure class="research-figure">
+        <div class="figure-heading"><span lang="en">CLINICAL PRACTICE × DATA</span><span>연결의 시작</span></div>
+        <p class="figure-title">서로 다른 언어를 잇는<br>하나의 좋은 질문.</p>
+        <svg class="bridge-visual" viewBox="0 0 360 226" role="img" aria-labelledby="bridge-title bridge-desc">
+          <title id="bridge-title">임상과 데이터가 만나는 연구 질문</title>
+          <desc id="bridge-desc">임상과 데이터를 나타내는 두 원이 겹치는 중심에 질문이 있습니다.</desc>
+          <defs><pattern id="small-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dce5db" stroke-width=".65"/></pattern></defs>
+          <rect width="360" height="226" fill="url(#small-grid)"/>
+          <circle cx="128" cy="108" r="78" fill="#d3e2d2" fill-opacity=".65" stroke="#7c9a81" stroke-width="1.25"/>
+          <circle cx="232" cy="108" r="78" fill="#e4ebdb" fill-opacity=".6" stroke="#7c9a81" stroke-width="1.25"/>
+          <text x="103" y="108" text-anchor="middle" fill="#365743" font-family="inherit" font-size="24" font-weight="600">임상</text>
+          <text x="257" y="108" text-anchor="middle" fill="#365743" font-family="inherit" font-size="24" font-weight="600">데이터</text>
+          <rect x="155" y="90" width="50" height="34" rx="17" fill="#184f41"/>
+          <text x="180" y="113" text-anchor="middle" fill="#fff" font-family="inherit" font-size="20" font-weight="550">질문</text>
+          <path d="M180 126v58" stroke="#7c9a81" stroke-width="1" stroke-dasharray="3 4"/>
+          <text x="180" y="209" text-anchor="middle" fill="#496051" font-family="inherit" font-size="16" letter-spacing="1.2">MEDICAL EDUCATION &amp; AI</text>
+        </svg>
+        <figcaption>의료진과 개발자의 언어를 함께 이해하며,<br>현장의 문제를 연구 가능한 질문으로 연결하고자 합니다.</figcaption>
+      </figure>
+    </section>
+
+    <section id="approach" class="shell approach" aria-labelledby="approach-title">
+      <p class="section-label" lang="en">MY APPROACH</p>
+      <div class="section-heading">
+        <h2 id="approach-title">질문에서 시작해,<br>현장으로 이어지는 연구.</h2>
+        <p>임상 현장의 문제를 데이터로 다룰 수 있는 질문으로 구체화하고, 직접 구현하고 검증하는 과정을 지향합니다.</p>
+      </div>
+      <ol class="steps" aria-label="지향하는 연구의 네 단계">
+        <li class="step"><h3>질문 <span lang="en">Question</span></h3><p>현장의 문제를<br>데이터 문제로 구체화하기</p></li>
+        <li class="step"><h3>구현 <span lang="en">Build</span></h3><p>아이디어를 가상증례와<br>교육 도구로 만들기</p></li>
+        <li class="step"><h3>검증 <span lang="en">Validate</span></h3><p>평가 기준과 실험으로<br>정확성과 한계 확인하기</p></li>
+        <li class="step"><h3>적용 <span lang="en">Apply</span></h3><p>검증한 결과를<br>의료교육과 연구 현장에 연결하기</p></li>
+      </ol>
+    </section>
+
+    <section id="work" class="work-section" aria-labelledby="work-title">
+      <div class="shell">
+        <p class="section-label" lang="en">CURRENT WORK &amp; RESEARCH INTEREST</p>
+        <div class="section-heading">
+          <h2 id="work-title">더 나은 배움을 위한,<br>설명할 수 있는 피드백.</h2>
+          <p>AI가 제공하는 조언은 얼마나 정확할까요?<br>그 가능성과 한계를 함께 살펴보고 싶습니다.</p>
+        </div>
+        <div class="work-grid">
+          <article class="project" aria-labelledby="project-title">
+            <span class="status">개발 중인 프로젝트</span>
+            <h3 id="project-title">소아청소년과<br>가상증례 수련 프로그램</h3>
+            <p>수련의가 가상 환자에게 무엇을 묻고, 어떤 판단을 했는지 되짚어 볼 수 있는 교육 도구를 만들고 있습니다.</p>
+            <div class="project-note">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M7 5H5a2 2 0 0 0-2 2v13h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 3h8v5H8zM7 12h10M7 16h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <p>진단에 이르는 질문과 판단의 과정을 돌아보는 학습을 지향합니다.</p>
+            </div>
+          </article>
+          <article class="research" aria-labelledby="research-title">
+            <p class="section-label">연구하고 싶은 주제</p>
+            <h3 id="research-title">AI 교육 피드백의 정확성과 한계</h3>
+            <p>AI는 수련의가 놓친 중요한 단서를 제대로 찾아내고, 그 이유를 의학적으로 타당하게 설명할 수 있을까요?</p>
+            <ul class="focus-list">
+              <li><strong>평가 기준 설계</strong><span>좋은 피드백을 판단할 기준 정하기</span></li>
+              <li><strong>비교 실험</strong><span>같은 기준으로 결과 비교하기</span></li>
+              <li><strong>오류 분석</strong><span>어디에서, 왜 틀리는지 살펴보기</span></li>
+            </ul>
+            <p>대학원에서 AI와 연구 방법을 체계적으로 배우며, 이러한 질문을 검증할 역량을 갖추고 싶습니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell vision-section" aria-labelledby="vision-title">
+      <div class="vision">
+        <div><p class="section-label" lang="en">LOOKING AHEAD</p><p class="vision-kicker">제가 지향하는<br>의사이자 연구자의 모습</p></div>
+        <div><h2 id="vision-title">의료진과 개발자,<br><span>양쪽의 언어를 이해하는 사람.</span></h2><p>임상 현장에서 좋은 연구 질문을 찾아내고, 직접 구현하고 검증한 결과를 다시 의료교육과 연구 현장에 돌려주는 의사이자 연구자로 성장하고 싶습니다.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>임상 경험을 바탕으로, 구현하고 검증하는 연구를 준비합니다.</p>
+      <p>Typeface · <a href="https://noonnu.cc/font_page/694" target="_blank" rel="noopener noreferrer">Pretendard</a></p>
+    </div>
+  </footer>
+</body>
+</html>

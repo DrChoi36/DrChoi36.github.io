@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>유년반 교과 퀴즈 (10과: 목소리를 잃은 제사장)</title>
+  <title>유년반 교과 퀴즈 (11과: 꼭 하고 싶은 말!)</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Comic+Neue&display=swap');
     
     body { 
       margin: 0; padding: 0; 
       font-family: 'Comic Sans MS', 'Comic Neue', sans-serif; 
-      background: #fff1f2; /* 10과 테마: 성전의 향기와 찬양을 상징하는 따뜻한 로즈 핑크 */
+      background: #fffbeb; /* 11과 테마: 기쁜 소식과 찬양을 상징하는 따뜻한 햇살 크림 */
       display: flex; justify-content: center; align-items: center; 
       min-height: 100vh; font-size: 24px; 
     }
@@ -19,7 +19,7 @@
 
     .question-box, .input-box { 
       padding: 30px; border-radius: 15px; color: #fff; 
-      background-color: #e11d48; /* 따뜻하고 활기찬 크림슨 로즈 */
+      background-color: #d97706; /* 따뜻하고 밝은 골드 앰버 */
       box-shadow: 0 4px 15px rgba(0,0,0,0.1);
       line-height: 1.5;
     }
@@ -31,18 +31,18 @@
       box-shadow: 0 3px 0 #ddd;
     }
     button:active { transform: translateY(3px); box-shadow: none; }
-    button:hover { background-color: #ffe4e6; }
+    button:hover { background-color: #fef3c7; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
 
     input[type="text"] { 
       padding: 12px; font-size: 24px; border-radius: 10px; 
-      border: 2px solid #e11d48; width: 70%; text-align: center; margin-bottom: 20px; 
+      border: 2px solid #d97706; width: 70%; text-align: center; margin-bottom: 20px; 
     }
 
     #result { 
       font-size: 28px; margin-top: 30px; color: #333; 
       background: #fff; padding: 30px; border-radius: 20px; 
-      border: 5px solid #e11d48;
+      border: 5px solid #d97706;
     }
     #feedback { min-height: 40px; margin-top: 20px; font-size: 28px; font-weight: bold; }
 
@@ -56,8 +56,8 @@
 
   <div id="quiz-container">
     <div id="name-input-area" class="input-box">
-      <h2>유년반 성경퀴즈 10과</h2>
-      <p style="font-size: 20px;">목소리를 잃은 제사장 (사가랴와 요한)</p>
+      <h2>유년반 성경퀴즈 11과</h2>
+      <p style="font-size: 20px;">꼭 하고 싶은 말! (마리아와 엘리사벳)</p>
       <p>이름을 입력하고 시작하세요!</p>
       <input type="text" id="name-input" placeholder="예: 최재희" />
       <br>
@@ -74,7 +74,7 @@
     <div id="result" style="display:none;"></div>
   </div>
 
-  <div id="footer">Distributed by Dr. Choi | 유년반 교과 10과</div>
+  <div id="footer">Distributed by Dr. Choi | 유년반 교과 11과</div>
 
   <script>
     'use strict';
@@ -82,42 +82,42 @@
     const questions = [
       { 
         type: 'ox',   
-        question: '제사장 사가랴는 성전에서 천사 가브리엘이 전한 기쁜 소식을 바로 믿지 못해서 아기가 태어날 때까지 말을 못하게 되었어요.', 
+        question: '천사 가브리엘이 아기 예수님이 태어날 것을 알려주었을 때, 마리아는 "저는 하나님의 종이오니 그분께서 원하시는 모든 것을 하겠습니다"라고 순종했어요.', 
         answer: 'O',
-        comment: '맞아요! 사가랴와 엘리사벳은 나이가 너무 많아서 천사의 말을 선뜻 믿지 못했고, 그래서 잠시 목소리를 잃게 되었어요.' 
+        comment: '맞아요! 마리아는 놀라운 소식을 듣고도 믿음으로 순종하며 하나님의 뜻을 기쁘게 받아들였어요.' 
       }, 
       { 
         type: 'fill', 
-        question: '기억절: "찬송하리로다 주...하나님이여 그 백성을 돌보사 (     )하시며" (누가복음 1:68)', 
-        answer: '속량',
-        comment: '하나님께서 그 백성을 사랑으로 돌보시고 죄에서 구원해 주신다는 감사와 찬양의 고백이에요!' 
+        question: '기억절: "내 영혼이 주를 (     )하며 내 마음이 하나님 내 구주를 기뻐하였음은" (누가복음 1:46, 47)', 
+        answer: '찬양',
+        comment: '하나님께서 행하신 큰일을 기뻐하며 온 마음으로 주님을 찬양한 마리아의 아름다운 노래예요!' 
       },
       { 
         type: 'mcq',  
-        question: '성전에서 기도하던 사가랴에게 나타나 아들이 태어날 것이라는 기쁜 소식을 전해준 천사의 이름은 무엇인가요?', 
-        options: ['A. 미가엘', 'B. 가브리엘', 'C. 라파엘', 'D. 우리엘'], 
-        answer: 'B. 가브리엘',
-        comment: '하나님 앞에서 기쁜 소식을 전하는 천사 가브리엘이 분향단 곁에 나타나 사가랴에게 기도가 응답되었음을 알려주었어요.' 
+        question: '마리아가 사촌 엘리사벳의 집을 찾아가 인사를 건넸을 때, 엘리사벳의 뱃속에 있던 아기 요한은 어떻게 반응했나요?', 
+        options: ['A. 조용히 잠들었어요', 'B. 뱃속에서 기뻐하며 꿈틀거렸어요', 'C. 아무 반응이 없었어요', 'D. 딸꾹질을 했어요'], 
+        answer: 'B. 뱃속에서 기뻐하며 꿈틀거렸어요',
+        comment: '엘리사벳이 마리아의 목소리를 듣자 뱃속의 아기가 기뻐하며 꿈틀거렸고, 두 여인은 함께 하나님을 찬양했어요.' 
       },
       { 
         type: 'mcq',  
-        question: '아기가 태어났을 때 이웃들은 아버지를 따라 사가랴라고 부르려 했지만, 사가랴가 서판에 적은 아기의 진짜 이름은 무엇이었나요?', 
-        options: ['A. 요한', 'B. 베드로', 'C. 사무엘', 'D. 다윗'], 
-        answer: 'A. 요한',
-        comment: '사가랴가 서판에 "그의 이름은 요한이라"고 적자마자 입이 열리고 혀가 풀려 하나님을 크게 찬양했답니다!' 
+        question: '마리아는 사촌 엘리사벳의 집에서 기적의 소식과 믿음을 함께 나누며 몇 개월 동안 함께 지냈나요?', 
+        options: ['A. 1개월', 'B. 3개월', 'C. 6개월', 'D. 9개월'], 
+        answer: 'B. 3개월',
+        comment: '마리아는 엘리사벳의 아기 요한이 태어나기 바로 전까지 3개월 동안 함께 지내며 믿음을 더욱 굳게 세웠어요.' 
       },
       { 
         type: 'short',
-        question: '성장한 요한은 무엇이라고 불렸으며, 나중에 예수님께 무엇을 베풀었을까요? (2글자)', 
-        answer: '침례', 
-        comment: '성장한 요한은 "침례자"라고 불렸고, 예수님의 길을 예비하며 예수님께 직접 침례를 베풀었어요!' 
+        question: '천사 가브리엘이 마리아에게 아기를 낳으면 백성을 죄에서 구원할 분이라는 뜻으로 지어주라고 알려준 아기의 이름은 무엇일까요? (2글자)', 
+        answer: '예수', 
+        comment: '천사는 "아기의 이름을 예수라고 지으십시오. 이 아기는 백성들을 죄에서부터 구원할 것입니다"라고 알려주었답니다!' 
       }
     ];
 
     let current = 0;
     let score = 0;
     let participantName = '';
-    const themes = ['#e11d48', '#be123c', '#db2777', '#9f1239', '#d97706'];
+    const themes = ['#d97706', '#b45309', '#0284c7', '#0369a1', '#059669'];
 
     const nameInputArea = document.getElementById('name-input-area');
     const nameInput = document.getElementById('name-input');
@@ -187,8 +187,10 @@
         isCorrect = normalize(userAns) === normalize(q.answer);
       }
 
+      answerAreaEl.querySelectorAll('button').forEach(btn => btn.disabled = true);
+
       if (isCorrect) {
-        feedbackEl.innerHTML = "<span style='color:#be123c;'>우와! 정말 잘했어요! ⭕</span>";
+        feedbackEl.innerHTML = "<span style='color:#b45309;'>우와! 정말 잘했어요! ⭕</span>";
         score++;
       } else {
         feedbackEl.innerHTML = `<span style='color:#991b1b;'>조금 아쉬워요! 정답은 [${q.answer}] 입니다. ❌</span>`;
@@ -204,7 +206,7 @@
       const nextBtn = document.createElement('button');
       nextBtn.className = 'next-btn';
       nextBtn.textContent = (current === questions.length - 1) ? '결과 보기' : '다음 문제 ▶';
-      nextBtn.style.backgroundColor = '#9f1239';
+      nextBtn.style.backgroundColor = '#b45309';
       nextBtn.style.color = '#fff';
       nextBtn.style.marginTop = '20px';
       nextBtn.onclick = () => {
@@ -218,12 +220,12 @@
     function showResult() {
       quizArea.style.display = 'none';
       resultEl.style.display = 'block';
-      let message = score === questions.length ? "대단해요! 하나님을 기쁘게 찬양하는 최고의 어린이예요!" : "정말 수고했어요! 다음 과도 즐겁게 공부해요!";
+      let message = score === questions.length ? "대단해요! 예수님의 사랑을 기쁘게 전하는 최고의 어린이예요!" : "정말 수고했어요! 다음 과도 즐겁게 공부해요!";
       resultEl.innerHTML = `
         <h2>축하해요, ${participantName} 어린이!</h2>
-        <div style="font-size: 60px; margin: 20px 0;">👶🎶</div>
-        <p>우리 어린이의 10과 점수는</p>
-        <p><span style="color:#e11d48; font-size:45px;">${score} / ${questions.length}</span></p>
+        <div style="font-size: 60px; margin: 20px 0;">✨🕊️</div>
+        <p>우리 어린이의 11과 점수는</p>
+        <p><span style="color:#d97706; font-size:45px;">${score} / ${questions.length}</span></p>
         <p style="font-weight:bold;">${message}</p>
         <button onclick="location.reload()">한 번 더 풀기</button>
       `;
